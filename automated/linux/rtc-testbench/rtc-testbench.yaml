@@ -1,0 +1,27 @@
+metadata:
+    name: rtc-test-bench
+    format: "Lava-Test Test Definition 1.0"
+    description: "RTC test bench."
+    os:
+        - OE
+    scope:
+        - performance
+        - preempt-rt
+    environment:
+        - lava-test-shell
+    devices:
+        - x86-simatic-ipc227e
+
+params:
+    # Specify url and token for publishing artifacts.
+    # For safety reasons, please set 'ARTIFACTORIAL_TOKEN' variable in job definition with
+    # 'secrets' dictionary, and set job visibility to personal or group.
+    # Refer to https://validation.linaro.org/static/docs/v2/publishing-artifacts.html
+    ARTIFACTORIAL_URL: "https://archive.validation.linaro.org/artifacts/team/qa/"
+    ARTIFACTORIAL_TOKEN: ""
+
+run:
+    steps:
+        - cd ./automated/linux/rtc-testbench/
+        - ./rtc-testbench.sh -r "${REF_MAC}" -m "${MIRROR_MAC}" -d "${DURATION}"
+        - ../../utils/send-to-lava.sh ./output/result.txt
